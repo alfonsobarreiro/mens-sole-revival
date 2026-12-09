@@ -1,5 +1,7 @@
 "use server";
 
+import { looksAutomated } from "@/lib/form-guard";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Progress magic-link Server Action.
 //
@@ -30,6 +32,8 @@ export async function requestProgressLink(
   formData: FormData
 ): Promise<ProgressMagicLinkState> {
   const email = (formData.get("email") as string | null)?.trim() ?? "";
+  // Bots get the normal success response and nothing is sent or stored.
+  if (await looksAutomated(formData)) return { status: "success" };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (!email || !emailOk) {

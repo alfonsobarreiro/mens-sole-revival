@@ -98,7 +98,7 @@ export default function NewsletterPage() {
       <section className="py-16">
         <Container>
           <div className="mx-auto max-w-md">
-            <form action={formAction} className="space-y-5" noValidate>
+            <form action={formAction} className="relative space-y-5" noValidate>
 
               {/* Global error banner */}
               {state.status === "error" && !state.field && (
@@ -107,6 +107,11 @@ export default function NewsletterPage() {
                 </div>
               )}
 
+              {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="nl-company">Company</label>
+                <input id="nl-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               {/* Name */}
               <div>
                 <label htmlFor="name" className={`block mb-2 ${type.label}`}>
