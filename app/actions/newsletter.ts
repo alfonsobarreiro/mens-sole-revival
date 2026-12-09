@@ -1,5 +1,7 @@
 "use server";
 
+import { looksAutomated } from "@/lib/form-guard";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Newsletter signup Server Action — powered by Resend (https://resend.com)
 //
@@ -32,6 +34,8 @@ export async function submitNewsletter(
 ): Promise<NewsletterState> {
   const name = (formData.get("name") as string | null)?.trim() ?? "";
   const email = (formData.get("email") as string | null)?.trim() ?? "";
+  // Bots get the normal success response and nothing is sent or stored.
+  if (await looksAutomated(formData)) return { status: "success" };
 
   // ── Validation — only email is required (name optional) ────────────────────
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

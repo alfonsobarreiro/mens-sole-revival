@@ -1,5 +1,7 @@
 "use server";
 
+import { looksAutomated } from "@/lib/form-guard";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Assessment email-save Server Action.
 //
@@ -55,6 +57,8 @@ export async function submitAssessmentEmail(
   formData: FormData
 ): Promise<AssessmentEmailState> {
   const email = (formData.get("email") as string | null)?.trim() ?? "";
+  // Bots get the normal success response and nothing is sent or stored.
+  if (await looksAutomated(formData)) return { status: "success" };
   const checkIn = formData.get("checkIn") === "on";
   const totalFlags = Number(formData.get("totalFlags") ?? 0);
 

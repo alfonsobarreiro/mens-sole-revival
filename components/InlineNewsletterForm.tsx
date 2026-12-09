@@ -96,7 +96,12 @@ export default function InlineNewsletterForm({
       <h2 className={headingClass}>{heading}</h2>
       <p className={bodyClass}>{body}</p>
 
-      <form action={formAction} className="mt-6 space-y-3" noValidate>
+      <form action={formAction} className="relative mt-6 space-y-3" noValidate>
+        {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="ilf-company">Company</label>
+          <input id="ilf-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
         {state.status === "error" && !state.field && (
           <div className="border border-signal-error/30 bg-signal-error/10 px-4 py-2 text-sm text-signal-error">
             {state.message}
